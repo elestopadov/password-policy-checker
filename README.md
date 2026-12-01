@@ -99,15 +99,23 @@ Generated documentation is placed in `target/site/apidocs/`.
 
 ## Checkstyle
 
-Checkstyle is intentionally not bound to the Maven default lifecycle in this educational project. Run it explicitly:
+Checkstyle is executed separately from the Maven default lifecycle.
+
+Run the analysis:
+
+```bash
+mvn checkstyle:checkstyle
+```
+
+Rules are stored in `config/checkstyle/checkstyle.xml`. The project contains intentional naming violations in `Main.java` for demonstration purposes.
+
+The XML report is generated at `target/checkstyle-result.xml` and can be processed by Jenkins Warnings Next Generation.
+
+To fail the build when violations are found, use:
 
 ```bash
 mvn checkstyle:check
 ```
-
-Rules are version-controlled in `config/checkstyle/checkstyle.xml`. The machine-readable result is written to `target/checkstyle-result.xml`.
-
-The configuration contains a `TodoComment` rule so that the lesson can demonstrate a deliberate quality failure. Add a comment such as `// TODO: refactor this method`, run Checkstyle, observe the failure, then remove the comment and run it again.
 
 ## Build results
 
